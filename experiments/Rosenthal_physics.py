@@ -18,7 +18,7 @@ fig, ax = plt.subplots(1, 1, figsize=(6.5, 4.2))
 for (q, v, c) in [(3500, 0.007, "C0"), (5000, 0.005, "C1"), (6000, 0.004, "C2")]:
     s = WeldSolver(plate, m, Surface())
     t0 = time.time(); r = s.run(q, v, Goldak(), probe=(None, 0.007, None), t_post=60.0, tau_grid=tau)
-    Tr = rosenthal_history(tau + 1e-9, 0.008, s.zc[0], q, v, k0, alpha0)
+    Tr = rosenthal_history(tau + 1e-9, 0.007, s.zc[0], q, v, k0, alpha0)
     print(f"q={q} W v={v*1e3:.0f} mm/s | {r['steps']} steps {time.time()-t0:.1f}s | peak truth={r['T_tau'].max():.0f} "
           f"Rosenthal={np.nanmax(Tr):.0f} | t8/5 truth={t85(tau, r['T_tau']):.1f}s Rosenthal={t85(tau, Tr):.1f}s "
           f"| energy resid={100*r['energy']['residual_rel']:+.2f}%")
