@@ -1,4 +1,4 @@
-"""How wrong is Rosenthal against the 'truth' solver for a realistic 10 mm steel plate?
+"""how wrong is Rosenthal against the 'truth' solver for a realistic 10 mm steel plate?
 This gap (the residual) is exactly what the NN will be trained to predict."""
 import sys, time
 from pathlib import Path
